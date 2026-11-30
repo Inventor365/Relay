@@ -26,12 +26,13 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Decode release keystore (if configured)
-        if: ${{ secrets.RELAY_KEYSTORE_BASE64 != '' }}
         env:
           RELAY_KEYSTORE_BASE64: ${{ secrets.RELAY_KEYSTORE_BASE64 }}
         run: |
-          echo "$RELAY_KEYSTORE_BASE64" | base64 --decode > relay-release.jks
-          echo "RELAY_KEYSTORE_PATH=$GITHUB_WORKSPACE/relay-release.jks" >> "$GITHUB_ENV"
+          if [ -n "$RELAY_KEYSTORE_BASE64" ]; then
+            echo "$RELAY_KEYSTORE_BASE64" | base64 --decode > relay-release.jks
+            echo "RELAY_KEYSTORE_PATH=$GITHUB_WORKSPACE/relay-release.jks" >> "$GITHUB_ENV"
+          fi
 
       - name: Run unit tests & build release APK
         env:
@@ -52,8 +53,20 @@ jobs:
           (cd release-assets && sha256sum *.apk > SHA256SUMS.txt)
           rm -f relay-release.jks
 
-      - name: Publish GitHub Release
+      - name: Check if release already exists
+        id: check_release
         if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') && steps.check_release.outputs.exists == 'false'
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
