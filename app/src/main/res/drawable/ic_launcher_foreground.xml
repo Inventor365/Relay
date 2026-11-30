@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer wireless arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M31,45 A29,29 0 0,1 77,45"
+        android:strokeWidth="5.5"
+        android:strokeColor="#E8F0FE"
+        android:strokeLineCap="round" />
+    <!-- Inner wireless arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M40,54 A18,18 0 0,1 68,54"
+        android:strokeWidth="5.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+    <!-- Relay bridge chevron + endpoint dot -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M44,68 L54,77 L64,68"
+        android:strokeWidth="5.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#D2E3FC"
+        android:pathData="M54,60 m-4.5,0 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0" />
+</vector>
